@@ -122,8 +122,9 @@
 // export default App
 
 
-import { useTasks } from './useTasks';
 import AddTaskForm from './AddTaskForm';
+import TaskList from './TaskList';
+import { useTasks } from './useTasks';
 
 export default function App() {
   const { tasks, setTasks, error, retry } = useTasks();
@@ -139,15 +140,29 @@ export default function App() {
 
   if (tasks === null) return <p>Loading...</p>;
 
+  function addTask(task) {
+    setTasks((prev) => [...prev, task]);
+  }
+
+  function toggleTask(id) {
+    setTasks((prev) => prev.map((t) => (t.id === id ? { ...t, completed: !t.completed } : t)));
+  }
+
+  function editTask(id, title) {
+    setTasks((prev) => prev.map((t) => (t.id === id ? { ...t, title } : t)));
+  }
+
+  function deleteTask(id) {
+    if (window.confirm('Delete this task?')) {
+      setTasks((prev) => prev.filter((t) => t.id !== id));
+    }
+  }
+
   return (
     <main>
       <h1>Task Manager</h1>
-      <AddTaskForm onAdd={(task) => setTasks((prev) => [...prev, task])} />
-      <ul>
-        {tasks.map((task) => (
-          <li key={task.id}>{task.title}</li>
-        ))}
-      </ul>
+      <AddTaskForm onAdd={addTask} />
+      <TaskList tasks={tasks} onToggle={toggleTask} onEdit={editTask} onDelete={deleteTask} />
     </main>
   );
 }
