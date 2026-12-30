@@ -123,9 +123,10 @@
 
 
 import { useTasks } from './useTasks';
+import AddTaskForm from './AddTaskForm';
 
 export default function App() {
-  const { tasks, error, retry } = useTasks();
+  const { tasks, setTasks, error, retry } = useTasks();
 
   if (error) {
     return (
@@ -141,6 +142,7 @@ export default function App() {
   return (
     <main>
       <h1>Task Manager</h1>
+      <AddTaskForm onAdd={(task) => setTasks((prev) => [...prev, task])} />
       <ul>
         {tasks.map((task) => (
           <li key={task.id}>{task.title}</li>
