@@ -1,0 +1,109 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, sans-serif;
+  background: #f4f5f7;
+  color: #1f2937;
+}
+
+main {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 16px;
+}
+
+input,
+select,
+button {
+  font: inherit;
+  padding: 8px;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+}
+
+button {
+  background: white;
+  cursor: pointer;
+}
+
+button[aria-pressed='true'] {
+  background: #2563eb;
+  color: white;
+}
+
+:focus-visible {
+  outline: 3px solid #f59e0b;
+}
+
+form,
+main > div,
+li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+label {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 140px;
+}
+
+form > label,
+main > div > label {
+  font-size: 14px;
+}
+
+form button[type='submit'] {
+  align-self: flex-end;
+}
+
+ul {
+  list-style: none;
+  padding: 0;
+}
+
+li {
+  background: white;
+  padding: 12px;
+  margin-bottom: 8px;
+  border-radius: 8px;
+}
+
+.title {
+  flex: 1 1 180px;
+  overflow-wrap: anywhere;
+}
+
+li form {
+  flex: 1 1 180px;
+}
+
+li form input {
+  width: 100%;
+}
+
+.done {
+  text-decoration: line-through;
+  color: #6b7280;
+}
+
+.badge {
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 12px;
+}
+
+.high { background: #fee2e2; }
+.medium { background: #fef3c7; }
+.low { background: #dcfce7; }
+
+.overdue,
+[role='alert'] {
+  color: #b91c1c;
+  font-weight: 600;
+}
