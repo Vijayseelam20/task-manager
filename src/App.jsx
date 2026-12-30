@@ -122,12 +122,18 @@
 // export default App
 
 
+import { useState } from 'react';
 import AddTaskForm from './AddTaskForm';
 import TaskList from './TaskList';
+import Toolbar from './Toolbar';
+import { getVisibleTasks } from './getVisibleTasks';
 import { useTasks } from './useTasks';
 
 export default function App() {
   const { tasks, setTasks, error, retry } = useTasks();
+  const [tab, setTab] = useState('All');
+  const [search, setSearch] = useState('');
+  const [sortBy, setSortBy] = useState('date');
 
   if (error) {
     return (
@@ -158,11 +164,23 @@ export default function App() {
     }
   }
 
+  const left = tasks.filter((t) => !t.completed).length;
+  const visibleTasks = getVisibleTasks(tasks, tab, search, sortBy);
+
   return (
     <main>
       <h1>Task Manager</h1>
       <AddTaskForm onAdd={addTask} />
-      <TaskList tasks={tasks} onToggle={toggleTask} onEdit={editTask} onDelete={deleteTask} />
+      <Toolbar
+        tab={tab}
+        onTab={setTab}
+        search={search}
+        onSearch={setSearch}
+        sortBy={sortBy}
+        onSort={setSortBy}
+        left={left}
+      />
+      <TaskList tasks={visibleTasks} onToggle={toggleTask} onEdit={editTask} onDelete={deleteTask} />
     </main>
   );
 }
